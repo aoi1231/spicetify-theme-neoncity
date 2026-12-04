@@ -1,6 +1,6 @@
 # Neon City: tema para Spicetify
 
-Tema escuro para o [Spicetify](https://spicetify.app) com uma cidade neon roxa e azul no fundo e detalhes nas cores da bandeira bissexual (magenta `#D60270`, roxo `#9B4F96` e azul `#0038A8`).
+Tema escuro para o [Spicetify](https://spicetify.app) com uma cidade neon roxa e azul no fundo e detalhes nas cores (magenta `#D60270`, roxo `#9B4F96` e azul `#0038A8`).
 
 ## O que o tema faz
 
