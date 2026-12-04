@@ -1,0 +1,276 @@
+/* ===== Tema Bi =====
+   Cores da bandeira bissexual: magenta, roxo e azul.
+   Fundo da área central: assets/papel1.jpg
+   Fundo da barra lateral direita: assets/papel2.jpg */
+
+:root {
+  --bi-magenta: #d60270;
+  --bi-roxo: #9b4f96;
+  --bi-azul: #0038a8;
+  --bi-gradiente: linear-gradient(90deg, var(--bi-magenta) 0%, var(--bi-magenta) 40%, var(--bi-roxo) 50%, var(--bi-azul) 60%, var(--bi-azul) 100%);
+  --bi-gradiente-suave: linear-gradient(90deg, var(--bi-magenta), var(--bi-roxo), var(--bi-azul));
+  /* escurecimento por cima das imagens (0 = sem, 1 = preto) */
+  --bi-escurecer: 0.45;
+}
+
+/* Faixa da bandeira no topo da janela */
+.Root__top-container::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--bi-gradiente);
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* Barra de progresso e de volume com o degradê da bandeira */
+.x-progressBar-fillColor,
+.playback-bar .x-progressBar-fillColor,
+.volume-bar .x-progressBar-fillColor {
+  background: var(--bi-gradiente-suave) !important;
+}
+.progress-bar__slider,
+.x-progressBar-sliderButton {
+  background-color: #fff !important;
+  box-shadow: 0 0 6px var(--bi-roxo);
+}
+
+/* Botão de play grande com degradê magenta -> azul */
+.main-playButton-PlayButton > button > span,
+.main-playButton-button,
+button[data-testid="play-button"] > span {
+  background: linear-gradient(135deg, var(--bi-magenta), var(--bi-roxo) 55%, var(--bi-azul)) !important;
+  color: #fff !important;
+}
+
+/* Botão play/pause do player embaixo */
+.player-controls__buttons button[data-testid="control-button-playpause"] {
+  background: var(--bi-gradiente-suave) !important;
+  color: #fff !important;
+}
+
+.Root__now-playing-bar {
+  border-top: 1px solid rgba(155, 79, 150, 0.35);
+}
+
+/* ===== Ãrea central com a imagem papel1 ===== */
+/* ===== Fundo da janela inteira com papel1 (tira as bordas cinzas) ===== */
+.Root__top-container {
+  background-color: #0d0620 !important;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+    var(--bi-papel1) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed;
+}
+
+/* Biblioteca da esquerda em vidro escuro */
+.Root__nav-bar > *,
+.Root__nav-bar .main-yourLibraryX-libraryContainer,
+.Root__nav-bar .main-yourLibraryX-library,
+.Root__nav-bar .main-yourLibraryX-entryPoints {
+  background-color: transparent !important;
+}
+.Root__nav-bar {
+  background-color: rgba(10, 6, 20, 0.45) !important;
+  backdrop-filter: blur(14px);
+  border-radius: 8px;
+}
+
+/* Barra de cima (busca, perfil) e player de baixo sem fundo cinza */
+.Root__globalNav,
+.global-nav-bar,
+.Root__now-playing-bar {
+  background-color: transparent !important;
+}
+
+/* Obs.: não zerar --background-base aqui. O Spotify usa essa variável nas
+   máscaras de "fade" dos textos; transparente = texto invisível. */
+.Root__main-view {
+  background-color: #0d0620 !important;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, var(--bi-escurecer)), rgba(0, 0, 0, var(--bi-escurecer))),
+    var(--bi-papel1) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Tira os fundos coloridos que o Spotify coloca nos topos das páginas
+   (era isso que deixava o topo da Home bege) */
+.main-home-homeHeader,
+.main-entityHeader-backgroundColor,
+.main-entityHeader-overlay,
+.main-actionBarBackground-background {
+  background: transparent !important;
+}
+
+/* Barra de cima (ao rolar a página): vidro escuro em vez de cor sólida */
+.main-topBar-background {
+  background-color: rgba(10, 6, 20, 0.55) !important;
+  backdrop-filter: blur(12px);
+}
+
+/* Cabeçalho fixo da lista de músicas também em vidro */
+.main-trackList-trackListHeader {
+  background-color: rgba(10, 6, 20, 0.6) !important;
+  backdrop-filter: blur(12px);
+}
+
+/* Cards com cantos arredondados, fundo translúcido e brilho ao passar o mouse */
+.main-card-card {
+  background-color: rgba(10, 6, 20, 0.45) !important;
+  border-radius: 12px;
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.main-card-card:hover {
+  background-color: rgba(30, 15, 50, 0.6) !important;
+  box-shadow: 0 6px 20px rgba(214, 2, 112, 0.25), 0 2px 8px rgba(0, 56, 168, 0.25);
+}
+
+/* ===== Barra lateral direita com a imagem papel2 ===== */
+.Root__right-sidebar {
+  --background-elevated-base: rgba(10, 6, 20, 0.55);
+  --section-background-base: rgba(10, 6, 20, 0.55);
+
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #0d0620 !important;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, var(--bi-escurecer)), rgba(0, 0, 0, var(--bi-escurecer))),
+    var(--bi-papel2) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Contêineres da lateral que pintavam cinza por cima da imagem */
+.Root__right-sidebar .Root__right-sidebar-peek,
+.Root__right-sidebar aside,
+.Root__right-sidebar aside::before,
+.Root__right-sidebar aside > div,
+.Root__right-sidebar .main-nowPlayingView-container,
+.Root__right-sidebar .main-nowPlayingView-container > div,
+.Root__right-sidebar .main-nowPlayingView-container > div > div {
+  background-color: transparent !important;
+}
+
+/* ===== Tela de letra (cinema / tela cheia) com a imagem papel1 ===== */
+.Root__cinema-view {
+  --background-base: transparent;
+  background-color: #0d0620 !important;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    var(--bi-papel1) !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+/* o Spotify pinta essa tela com a cor da capa via estas variáveis */
+.Root__cinema-view,
+.Root__cinema-view * {
+  --cinema-mode-bg-color-from: transparent !important;
+  --cinema-mode-bg-color-to: transparent !important;
+  --lyrics-color-background: transparent !important;
+}
+
+/* Painéis internos (sobre o artista, fila, letra...) como vidro escuro */
+.Root__right-sidebar .main-nowPlayingView-section {
+  background-color: rgba(10, 6, 20, 0.55) !important;
+  backdrop-filter: blur(10px);
+}
+.Root__right-sidebar .main-nowPlayingView-contextItemInfo,
+.Root__right-sidebar .main-nowPlayingView-headerText {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* ===== Player na barra lateral (posicionado pelo theme.js) ===== */
+.bi-player-slot {
+  margin-top: 12px;
+  flex-shrink: 0;
+}
+body.bi-player-lateral .Root__now-playing-bar {
+  position: fixed !important;
+  left: var(--bi-x, 0);
+  top: var(--bi-y, 0);
+  width: var(--bi-w, 300px);
+  margin: 0 !important;
+  padding: 10px 8px !important;
+  z-index: 50 !important;
+  background-color: rgba(10, 6, 20, 0.55) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(155, 79, 150, 0.35);
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+body.bi-player-lateral .main-nowPlayingBar-container {
+  min-width: 0 !important;
+}
+/* música/artista já aparecem na lateral: esconde a parte esquerda */
+body.bi-player-lateral .main-nowPlayingBar-left {
+  display: none !important;
+}
+/* empilha: controles + progresso em cima, volume e botões embaixo */
+body.bi-player-lateral .Root__now-playing-bar :has(> .main-nowPlayingBar-center) {
+  flex-direction: column !important;
+  height: auto !important;
+  gap: 6px;
+}
+body.bi-player-lateral .main-nowPlayingBar-center {
+  width: 100% !important;
+  max-width: none !important;
+}
+body.bi-player-lateral .main-nowPlayingBar-right {
+  width: 100% !important;
+  min-width: 0 !important;
+  justify-content: center !important;
+}
+body.bi-player-lateral .main-nowPlayingBar-right > div {
+  flex-wrap: wrap;
+  justify-content: center !important;
+}
+
+/* ===== Estrelas cadentes (criadas pelo theme.js) ===== */
+#bi-ceu {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 55vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9998;
+}
+.bi-estrela {
+  position: absolute;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.6) 25%, rgba(255, 255, 255, 0) 100%);
+  transform-origin: left center;
+  opacity: 0;
+}
+.bi-estrela::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* Barra de rolagem com as cores da bandeira */
+::-webkit-scrollbar-thumb,
+.os-scrollbar-handle {
+  background: linear-gradient(180deg, var(--bi-magenta), var(--bi-roxo), var(--bi-azul)) !important;
+  border-radius: 8px !important;
+}
+
+/* Seleção de texto */
+::selection {
+  background: var(--bi-roxo);
+  color: #fff;
+}
