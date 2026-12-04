@@ -21,6 +21,12 @@ Tema escuro para o [Spicetify](https://spicetify.app) com uma cidade neon roxa e
 
 Precisa do [Spicetify](https://spicetify.app/docs/getting-started) instalado.
 
+### Pelo Marketplace (mais fácil)
+
+Abra o **Marketplace** no Spotify, vá na aba **Temas**, procure por **Neon City** e clique em **Instalar**.
+
+### Manualmente, pelo terminal
+
 **Windows (PowerShell):**
 
 ```powershell

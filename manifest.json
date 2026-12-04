@@ -1,0 +1,11 @@
+{
+  "name": "Neon City",
+  "description": "Cidade neon roxa e azul no fundo, imagem própria na barra lateral, player embaixo da capa e estrelas cadentes. Destaques em magenta, roxo e azul.",
+  "preview": "screenshots/home.jpg",
+  "readme": "README.md",
+  "usercss": "user.css",
+  "schemes": "color.ini",
+  "include": ["https://aoi1231.github.io/spicetify-theme-neoncity/theme.js"],
+  "authors": [{ "name": "aoi1231", "url": "https://github.com/aoi1231" }],
+  "tags": ["dark", "neon", "wallpaper"]
+}
