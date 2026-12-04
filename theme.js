@@ -1,9 +1,9 @@
-// Tema Bi - comportamentos extras
+// Tema Neon City - comportamentos extras
 // 1) Player na barra lateral, embaixo da capa da música
 // 2) Estrelas cadentes no topo
-(function biTema() {
+(function ncTema() {
   if (!document.body || !document.querySelector(".Root__top-container")) {
-    setTimeout(biTema, 300);
+    setTimeout(ncTema, 300);
     return;
   }
 
@@ -12,7 +12,7 @@
      Criamos um "espaço reservado" embaixo da capa e o player flutua
      exatamente por cima dele. Se a lateral fechar, o player volta
      para baixo sozinho. */
-  const CLASSE = "bi-player-lateral";
+  const CLASSE = "nc-player-lateral";
   let slot = null;
 
   function acharCapa() {
@@ -33,7 +33,7 @@
     if (!slot || !slot.isConnected || slot.previousElementSibling !== capa) {
       if (slot) slot.remove();
       slot = document.createElement("div");
-      slot.className = "bi-player-slot";
+      slot.className = "nc-player-slot";
       capa.insertAdjacentElement("afterend", slot);
     }
 
@@ -47,9 +47,9 @@
     // mantém o player dentro da lateral quando você rola a página dela
     const topo = Math.min(Math.max(r.top, lim.top + 8), lim.bottom - altura - 8);
 
-    barra.style.setProperty("--bi-x", r.left + "px");
-    barra.style.setProperty("--bi-y", topo + "px");
-    barra.style.setProperty("--bi-w", r.width + "px");
+    barra.style.setProperty("--nc-x", r.left + "px");
+    barra.style.setProperty("--nc-y", topo + "px");
+    barra.style.setProperty("--nc-w", r.width + "px");
 
     requestAnimationFrame(posicionar);
   }
@@ -57,12 +57,12 @@
 
   /* ========== 2. Estrelas cadentes ========== */
   const ceu = document.createElement("div");
-  ceu.id = "bi-ceu";
+  ceu.id = "nc-ceu";
   document.body.appendChild(ceu);
 
   function estrela() {
     const e = document.createElement("div");
-    e.className = "bi-estrela";
+    e.className = "nc-estrela";
     const largura = window.innerWidth;
     e.style.left = (0.3 + Math.random() * 0.8) * largura + "px";
     e.style.top = Math.random() * 0.15 * window.innerHeight + "px";

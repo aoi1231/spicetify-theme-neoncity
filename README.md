@@ -12,8 +12,8 @@ Tema escuro para o [Spicetify](https://spicetify.app) com uma cidade neon roxa e
 - **Imagem própria na barra lateral "Tocando agora"** (`papel2`)
 - **Player embaixo da capa**, dentro da barra lateral. Quando a lateral fecha, ele volta para baixo sozinho.
 - **Estrelas cadentes** brancas cruzando o topo da janela
-- Barra de progresso, volume, botão de play e barra de rolagem com o degradê da bandeira
-- Faixa fina com a bandeira no topo da janela
+- Barra de progresso, volume, botão de play e barra de rolagem com degradê magenta, roxo e azul
+- Faixa fina em degradê no topo da janela
 - Cards, biblioteca e painéis em vidro escuro translúcido
 - Dois esquemas de cor: `Escuro` (padrão) e `Claro`
 
@@ -62,7 +62,7 @@ powershell -ExecutionPolicy Bypass -File gerar.ps1
 spicetify apply
 ```
 
-Dica: a variável `--bi-escurecer` no começo do `user.base.css` controla o quanto as imagens são escurecidas.
+Dica: a variável `--nc-escurecer` no começo do `user.base.css` controla o quanto as imagens são escurecidas.
 
 ## Depois de uma atualização do Spotify
 
