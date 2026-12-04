@@ -2,6 +2,10 @@
 
 Tema escuro para o [Spicetify](https://spicetify.app) com uma cidade neon roxa e azul no fundo e detalhes nas cores (magenta `#D60270`, roxo `#9B4F96` e azul `#0038A8`).
 
+![Home com a barra lateral e o player embaixo da capa](screenshots/home.jpg)
+
+![Tela de letra em tela cheia com a cidade neon e uma estrela cadente](screenshots/letra.jpg)
+
 ## O que o tema faz
 
 - **Imagem de fundo** (`papel1`) na janela inteira, na área central e na tela de letra
