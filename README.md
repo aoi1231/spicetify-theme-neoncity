@@ -15,7 +15,6 @@ Tema escuro para o [Spicetify](https://spicetify.app) com uma cidade neon roxa e
 - Barra de progresso, volume, botão de play e barra de rolagem com degradê magenta, roxo e azul
 - Faixa fina em degradê no topo da janela
 - Cards, biblioteca e painéis em vidro escuro translúcido
-- Dois esquemas de cor: `Escuro` (padrão) e `Claro`
 
 ## Instalação
 
@@ -43,13 +42,11 @@ spicetify config current_theme NeonCity color_scheme Escuro inject_css 1 replace
 spicetify apply
 ```
 
-Para usar o esquema claro: `spicetify config color_scheme Claro` e depois `spicetify apply`.
-
 ## Estrutura
 
 | Arquivo | Para que serve |
 |---|---|
-| `color.ini` | Paleta de cores (esquemas `Escuro` e `Claro`) |
+| `color.ini` | Paleta de cores (esquema `Escuro`) |
 | `user.base.css` | O visual do tema. **Edite este.** |
 | `user.css` | Gerado a partir do `user.base.css`, com as imagens embutidas. Não edite à mão. |
 | `theme.js` | Player na lateral e estrelas cadentes |
